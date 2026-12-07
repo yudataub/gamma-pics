@@ -115,12 +115,15 @@ function variants(t) { const o = {[t]: 1}; if (!/^[א-ת]+$/.test(t)) return o;
 function bag(s) { const o = {}; norm(s).split(" ").forEach(t => { if (t.length >= 2) o[t] = 1;
   if (t.length >= 5 && /(ימ|ות)$/.test(t)) o[t.slice(0, -2)] = 1; if (t.length >= 4 && P1.includes(t[0])) o[t.slice(1)] = 1; }); return o; }
 const W = {t: 3, g: 2.5, d: 1.2, k: 1};
-function search({query = "", topic = "", no_text = false, n = 16}) {
+const STYLE = {paint: "ציור", "3d": "תלת ממד / בובות", photo: "צילום / ריאליסטי", cartoon: "קריקטורה / קומיקס", water: "צבעי מים", chart: "אינפוגרפיקה / מפה"};
+const SHAPE = {land: "לרוחב", port: "לאורך", sq: "ריבוע"};
+function search({query = "", topic = "", style = "", shape = "", no_text = false, n = 16}) {
   n = Math.max(1, Math.min(24, n | 0 || 16));
   const words = norm(query).split(" ").filter(w => w.length >= 2).map(variants), qn = norm(query), res = [];
   if (!words.length) return {found: 0, images: []};
   for (const it of ITEMS) {
     if (topic && it.k !== topic) continue; if (no_text && it.x) continue;
+    if (style && it.st !== style) continue; if (shape && it.sh !== shape) continue;
     let s = 0, hit = 0;
     for (const v of words) { let best = 0;
       for (const f in W) { const B = it.b[f]; for (const t in v) if (B[t]) best = Math.max(best, W[f] * v[t]); }
@@ -133,10 +136,10 @@ function search({query = "", topic = "", no_text = false, n = 16}) {
   res.sort((a, b) => b[0] - a[0]);
   return {found: res.length, images: res.slice(0, n).map(([s, it]) => rec(it))};
 }
-const rec = it => ({id: it.id, title: it.t, tags: it.g, desc: it.d || undefined, topic: TOPIC[it.k] || it.k, has_text: it.x ? true : undefined});
+const rec = it => ({id: it.id, title: it.t, tags: it.g, desc: it.d || undefined, topic: TOPIC[it.k] || it.k, style: STYLE[it.st] || undefined, shape: SHAPE[it.sh] || undefined, has_text: it.x ? true : undefined});
 const TOOLS = {search_images: i => search(i || {}), image_info: i => BY[(i || {}).id] ? rec(BY[i.id]) : {error: "אין איור כזה"}};
 const READY = fetch("data/items.json").then(r => r.json()).then(rows => {
-  ITEMS = rows.map(r => ({id: r[0], t: r[1], g: r[2] ? r[2].split("|") : [], k: r[3], tr: r[4], fr: r[5], x: r[6]}));
+  ITEMS = rows.map(r => ({id: r[0], t: r[1], g: r[2] ? r[2].split("|") : [], k: r[3], tr: r[4], fr: r[5], x: r[6], st: r[7] || "", sh: r[8] || ""}));
   ITEMS.forEach(it => { BY[it.id] = it; it.b = {t: bag(it.t), g: bag(it.g.join(" ")), d: {}, k: bag(TOPIC[it.k] || "")}; });
   const shards = [...new Set(ITEMS.map(it => it.id.slice(0, 2)))];
   return Promise.all(shards.map(s => fetch("data/d/" + s + ".json").then(r => r.ok ? r.json() : {}).catch(() => ({}))));
@@ -211,7 +214,7 @@ async function callServer(onText) {
   }
   return {content: blocks.filter(Boolean), stop_reason: stop};
 }
-const STEP = {search_images: i => "🔎 " + [i.query, i.topic && TOPIC[i.topic], i.no_text && "בלי כתב"].filter(Boolean).join(" · "),
+const STEP = {search_images: i => "🔎 " + [i.query, i.topic && TOPIC[i.topic], i.style && STYLE[i.style], i.shape && SHAPE[i.shape], i.no_text && "בלי כתב"].filter(Boolean).join(" · "),
               image_info: i => "🖼️ פרטי איור"};
 async function ask(text) {
   if (busy || !text.trim()) return;
