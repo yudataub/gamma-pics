@@ -51,6 +51,7 @@ body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);pa
 footer.sig{max-width:900px;margin:40px auto 0;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#1f2a5a,#3b4d9a);color:#fff;text-align:center;line-height:1.8}
 footer.sig a{color:var(--gold)}
 .note{max-width:900px;margin:18px auto 0;padding:0 16px;color:var(--muted);font-size:.88rem;text-align:center}
+.botbox{max-width:680px;margin:0 auto 8px;padding:0 16px}.botbox form{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1f2a5a,#3b4d9a);border-radius:40px;padding:6px 6px 6px 8px;box-shadow:var(--shadow)}.botbox .bi{font-size:1.4rem;padding-right:8px}.botbox input{flex:1;min-width:0;border:0;border-radius:30px;padding:10px 14px;font:inherit;background:#fff;color:#1f2340;outline:none}.botbox button{border:0;border-radius:30px;padding:10px 16px;font:inherit;font-weight:700;background:var(--gold);color:#1f2a5a;cursor:pointer}
 </style></head><body>
 <header class="hero">
   <div>🎨 הקול החמישי</div>
@@ -59,6 +60,7 @@ footer.sig a{color:var(--gold)}
   <img class="lead" src="og.jpg" alt="">
 </header>
 <div class="search"><input id="q" type="search" placeholder="חיפוש תמונה – מה רואים בה?" autocomplete="off"></div>
+<div class="botbox"><form action="bot.html" method="get"><span class="bi">🤖</span><input name="q" placeholder="שאלו את הבוט – למשל: תמונה לשיעור על כיבוד הורים" autocomplete="off"><button>שאלה</button></form></div>
 <nav class="chips" id="chips"></nav>
 <div class="count" id="count"></div>
 <main class="grid" id="grid"></main>
