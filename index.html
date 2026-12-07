@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גלריית איורים תורניים – חיפוש תמונות</title>
+<meta name="description" content="20,922 איורים צבעוניים לפרשה, לחגים, לחז&quot;ל ולתפילה – חיפוש בעברית, הורדה ושימוש חופשי בשיעורים ובדפי עבודה · בחינם">
+<meta property="og:title" content="גלריית איורים תורניים – 20,922 תמונות">
+<meta property="og:description" content="איורים לפרשה, לחגים, לחז&quot;ל ולתפילה – חיפוש בעברית והורדה חופשית · בחינם">
+<meta property="og:image" content="https://www.kol-toda.co.il/gamma-pics/og.jpg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ee;--paper:#fffdf8;--ink:#1f2340;--muted:#6b6a7a;--line:#e5e0d4;--navy:#1f2a5a;--gold:#f2b705;--shadow:0 6px 22px rgba(31,35,64,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161f;--paper:#1e2130;--ink:#ecebf5;--muted:#a3a3b8;--line:#2f3346;--shadow:0 6px 22px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+.hero{background:radial-gradient(ellipse at 70% -20%,#3b4d9a 0%,var(--navy) 55%,#0d1330 100%);color:#fff;padding:34px 16px 64px;text-align:center}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);margin:6px 0}
+.hero p{color:#d5dbf3;max-width:640px;margin:0 auto}
+.hero img.lead{display:block;width:min(560px,100%);aspect-ratio:16/7;object-fit:cover;border-radius:18px;margin:18px auto 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.search{max-width:680px;margin:-28px auto 10px;padding:0 16px;position:relative}
+.search input{width:100%;padding:15px 22px;border-radius:40px;border:1px solid var(--line);font:inherit;font-size:1.1rem;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);outline:none}
+.chips{max-width:1200px;margin:8px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip small{color:var(--muted);margin-right:4px}.chip.on small{color:#c9d1f5}
+.count{max-width:1200px;margin:14px auto 4px;padding:0 16px;color:var(--muted);font-size:.95rem}
+.grid{max-width:1200px;margin:0 auto;padding:0 16px;columns:4 240px;column-gap:12px}
+.it{break-inside:avoid;margin-bottom:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow);position:relative;transition:transform .15s}
+.it:hover{transform:translateY(-2px)}
+.it img{display:block;width:100%;height:auto;background:#ddd;min-height:80px}
+.it .cap{padding:7px 10px 9px;font-size:.88rem;line-height:1.35}
+.it .tx{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;border-radius:99px;padding:2px 8px}
+@media (max-width:600px){.grid{columns:2;column-gap:8px}.it{margin-bottom:8px}.it .cap{font-size:.8rem}}
+.more{display:block;margin:18px auto;padding:12px 26px;border:0;border-radius:30px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.none{text-align:center;color:var(--muted);margin:30px 16px;display:none}
+.lb{position:fixed;inset:0;background:rgba(8,10,20,.92);display:none;z-index:9;overflow:auto;padding:16px}
+.lb.on{display:block}
+.lb .box{max-width:1000px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden}
+.lb img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#000}
+.lb .info{padding:14px 18px 18px;line-height:1.6}
+.lb h2{font-size:1.2rem;margin-bottom:6px}
+.lb .desc{color:var(--muted);margin-bottom:10px}
+.lb .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lb .tags button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:2px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.lb .acts{display:flex;flex-wrap:wrap;gap:8px}
+.lb .acts a,.lb .acts button{border:0;border-radius:24px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
+.lb .acts .gold{background:var(--gold);color:#1f2a5a}
+.lb .x{position:fixed;top:10px;left:14px;background:#fff;color:#1f2340;border:0;border-radius:50%;width:40px;height:40px;font-size:1.4rem;cursor:pointer;z-index:10}
+.lb .nav{position:fixed;top:45%;background:rgba(255,255,255,.85);border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer;z-index:10}
+.lb .prev{right:10px}.lb .next{left:10px}
+footer.sig{max-width:900px;margin:40px auto 0;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#1f2a5a,#3b4d9a);color:#fff;text-align:center;line-height:1.8}
+footer.sig a{color:var(--gold)}
+.note{max-width:900px;margin:18px auto 0;padding:0 16px;color:var(--muted);font-size:.88rem;text-align:center}
+</style></head><body>
+<header class="hero">
+  <div>🎨 הקול החמישי</div>
+  <h1>גלריית איורים תורניים</h1>
+  <p>20,922 איורים לפרשה, לחגים, לחז"ל, לתפילה ולמידות. כותבים מה מחפשים – "משה רבנו", "שופר", "ילדים בסוכה" – ולוחצים על תמונה כדי להגדיל ולהוריד.</p>
+  <img class="lead" src="og.jpg" alt="">
+</header>
+<div class="search"><input id="q" type="search" placeholder="חיפוש תמונה – מה רואים בה?" autocomplete="off"></div>
+<nav class="chips" id="chips"></nav>
+<div class="count" id="count"></div>
+<main class="grid" id="grid"></main>
+<button class="more" id="more">עוד תמונות</button>
+<p class="none" id="none">לא נמצאו תמונות. נסו מילה אחרת.</p>
+<p class="note">האיורים נוצרו בבינה מלאכותית למצגות השיעורים, ומותרים לשימוש חופשי בלימוד ובהוראה.</p>
+<footer class="sig">📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/">https://www.kol-toda.co.il/search/</a><br>
+המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></footer>
+<div class="lb" id="lb"><button class="x" id="x" aria-label="סגירה">×</button><button class="nav prev" id="prev" aria-label="הקודמת">›</button><button class="nav next" id="next" aria-label="הבאה">‹</button>
+<div class="box"><img id="lbimg" alt=""><div class="info"><h2 id="lbt"></h2><p class="desc" id="lbd"></p><div class="tags" id="lbtags"></div>
+<div class="acts"><a id="lbopen" class="gold" target="_blank" rel="noopener">⬇ פתיחה בגודל מלא</a><button id="lbcopy">🔗 העתקת קישור לתמונה</button></div></div></div></div>
+<script>
+(function(){
+var TOPICS=[["parasha", "חומש ופרשה", 3087], ["tanach", "נביאים וכתובים", 625], ["chazal", "חז\"ל", 3008], ["gedolim", "גדולי ישראל", 633], ["chagim", "חגים", 1828], ["tefila", "תפילה", 2267], ["halacha", "הלכה", 583], ["lifecycle", "ברית ובר מצווה", 3276], ["midot", "מידות ואמונה", 2237], ["kabbala", "גאולה ומחשבה", 569], ["history", "ארץ ישראל והמקדש", 1374], ["parenting", "חינוך", 1148], ["games", "חידונים ומשחקים", 287]], B="../", PAGE=60;
+var items=[], shown=[], pos=0, topic="", cur=-1, descs={};
+var $=function(i){return document.getElementById(i);};
+function norm(s){return (s||"").normalize("NFD").replace(/[֑-ׇ"'׳״]/g,"").replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ").toLowerCase();}
+function forms(w){var f=[w];if(w.length>3&&"והבלמשכ".indexOf(w[0])>=0)f.push(w.slice(1));if(w.length>4&&/^(וה|וב|ול|מה|שה|בה|לה|כש)/.test(w))f.push(w.slice(2));
+  var g=f.slice();g.forEach(function(x){if(x.length>4&&/(ימ|ות)$/.test(x))f.push(x.slice(0,-2));});return f;}
+function th(it){return B+"gamma-pics-t"+it[4]+"/gm"+it[0]+".webp";}
+function full(it){return new URL(B+"gamma-pics-f"+(it[5]<10?"0":"")+it[5]+"/gm"+it[0]+".webp",location.href).href;}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function run(){
+  // a word that appears as is in some picture is searched only as is ("שופר" must not become "ופר" = סופר, צופר)
+  var ws=norm($("q").value.trim()).split(/\s+/).filter(Boolean).map(function(w){
+    return items.some(function(it){return it.h.indexOf(w)>=0;})?[w]:forms(w);});
+  function hits(it){return ws.filter(function(f){return f.some(function(x){return it.h.indexOf(x)>=0;});}).length;}
+  var pool=items.filter(function(it){return !topic||it[3]===topic;});
+  shown=pool.filter(function(it){return hits(it)===ws.length;});
+  if(!shown.length&&ws.length>1)shown=pool.filter(function(it){return hits(it)>0;}).sort(function(a,b){return hits(b)-hits(a);});
+  else if(ws.length)shown.sort(function(a,b){return score(b,ws)-score(a,ws);});
+  pos=0;$("grid").innerHTML="";more();
+  $("count").textContent=shown.length.toLocaleString("he")+" תמונות";
+  $("none").style.display=shown.length?"none":"block";
+}
+function score(it,ws){var s=0,t=norm(it[1]);ws.forEach(function(f){if(f.some(function(x){return t.indexOf(x)>=0;}))s+=2;});return s;}
+function more(){
+  var html="";shown.slice(pos,pos+PAGE).forEach(function(it,j){
+    html+='<div class="it" data-i="'+(pos+j)+'"><img loading="lazy" src="'+th(it)+'" alt="'+esc(it[1])+'">'+(it[6]?'<span class="tx">יש כתב</span>':'')+'<div class="cap">'+esc(it[1])+'</div></div>';});
+  $("grid").insertAdjacentHTML("beforeend",html);pos+=PAGE;$("more").style.display=pos<shown.length?"block":"none";
+}
+function open(i){
+  if(i<0||i>=shown.length)return;cur=i;var it=shown[i];
+  $("lbimg").src=th(it);var im=new Image();im.onload=function(){if(cur===i)$("lbimg").src=im.src;};im.src=full(it);
+  $("lbt").textContent=it[1];$("lbd").textContent="";
+  $("lbtags").innerHTML=it[2].split("|").map(function(t){return '<button>'+esc(t)+'</button>';}).join("");
+  $("lbopen").href=full(it);$("lb").classList.add("on");document.body.style.overflow="hidden";
+  var s=it[0].slice(0,2);
+  (descs[s]?Promise.resolve(descs[s]):fetch("data/d/"+s+".json").then(function(r){return r.json();}).then(function(d){descs[s]=d;return d;}))
+    .then(function(d){if(cur===i)$("lbd").textContent=d[it[0]]||"";}).catch(function(){});
+  if(location.hash!=="#"+it[0])history.replaceState(null,"","#"+it[0]);
+}
+function close(){$("lb").classList.remove("on");document.body.style.overflow="";cur=-1;history.replaceState(null,"",location.pathname+location.search);}
+$("grid").addEventListener("click",function(e){var d=e.target.closest(".it");if(d)open(+d.dataset.i);});
+$("x").onclick=close;$("lb").addEventListener("click",function(e){if(e.target.id==="lb")close();});
+$("prev").onclick=function(){open(cur-1);};$("next").onclick=function(){if(cur+1>=pos)more();open(cur+1);};
+$("lbtags").addEventListener("click",function(e){if(e.target.tagName==="BUTTON"){$("q").value=e.target.textContent;close();topic="";setChips();run();window.scrollTo(0,0);}});
+$("lbcopy").onclick=function(){var u=full(shown[cur]);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$("lbcopy").textContent="✔ הועתק";setTimeout(function(){$("lbcopy").textContent="🔗 העתקת קישור לתמונה";},1500);}).catch(function(){prompt("הקישור:",u);});};
+document.addEventListener("keydown",function(e){if(cur<0)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")$("next").onclick();if(e.key==="ArrowRight")open(cur-1);});
+$("more").onclick=more;
+var t;$("q").addEventListener("input",function(){clearTimeout(t);t=setTimeout(run,200);});
+function setChips(){$("chips").innerHTML='<button class="chip'+(topic?'':' on')+'" data-k="">הכול</button>'+TOPICS.map(function(x){return '<button class="chip'+(topic===x[0]?' on':'')+'" data-k="'+x[0]+'">'+x[1]+' <small>'+x[2].toLocaleString("he")+'</small></button>';}).join("");}
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;topic=b.dataset.k;setChips();run();});
+setChips();
+var TN={};TOPICS.forEach(function(x){TN[x[0]]=x[1];});
+fetch("data/items.json").then(function(r){return r.json();}).then(function(d){
+  items=d;items.forEach(function(it){it.h=norm(it[1]+" "+it[2].replace(/\|/g," ")+" "+(TN[it[3]]||""));});
+  var p=new URLSearchParams(location.search);if(p.get("q"))$("q").value=p.get("q");
+  run();
+  var h=location.hash.slice(1);if(h){var k=shown.findIndex(function(it){return it[0]===h;});if(k>=0){while(pos<=k)more();open(k);}}
+});
+})();
+</script>
+</body></html>
