@@ -1,263 +1,49 @@
-<!doctype html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
+<!doctype html><!-- lock-page -->
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>בוט גלריית האיורים התורניים</title>
-<meta name="description" content="כתבו מה צריך בתמונה – לשיעור, לדף עבודה או לשקופית – והבוט ימצא את האיורים המתאימים מתוך 20,922 איורים תורניים · בחינם">
-<meta property="og:title" content="בוט גלריית האיורים התורניים">
-<meta property="og:description" content="כתבו מה צריך בתמונה, והבוט ימצא את האיורים המתאימים מתוך 20,922 איורים · בחינם">
-<meta property="og:image" content="https://www.kol-toda.co.il/gamma-pics/og.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- 7.12.2026: kol-bot /gamma-pics gets only the conversation; the tools (search_images, image_info) run HERE over
-     data/items.json + data/d/*.json (the detailed descriptions). Separate project from the image-library bot (/images). -->
+<meta name="robots" content="noindex, nofollow">
+<title>דף מוגן</title>
 <style>
-:root{--bg:#f5f3ee;--card:#fffdf8;--ink:#1f2340;--soft:#6b6a7a;--line:#e5e0d4;--acc:#1f2a5a;--acc2:#eef0f8;--me:#fff4d6;--navy:#1f2a5a;--gold:#f2b705;--warn:#8a5a00}
-@media (prefers-color-scheme:dark){:root{--bg:#14161f;--card:#1e2130;--ink:#ecebf5;--soft:#a3a3b8;--line:#2f3346;--acc2:#262a3c;--me:#2e2a1c;--navy:#c9d1f5;--warn:#f2c94c}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif}
-header{background:radial-gradient(ellipse at 70% -20%,#3b4d9a 0%,#1f2a5a 55%,#0d1330 100%);color:#fff;padding:22px 16px 18px;text-align:center}
-header .em{font-size:42px;line-height:1}
-header h1{font-family:"Frank Ruhl Libre",serif;margin:6px 0 4px;font-size:28px}
-header p{margin:0 auto;color:#d5dbf3;font-size:15px;max-width:640px}
-header a{color:var(--gold);text-decoration:none;font-size:14px;display:inline-block;margin-top:8px}
-main{max-width:980px;margin:0 auto;padding:16px}
-#chat{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
-.msg{padding:12px 16px;border-radius:14px;max-width:100%;overflow-wrap:anywhere}
-.me{background:var(--me);align-self:flex-start;max-width:85%}
-.bot{background:var(--card);border:1px solid var(--line)}
-.bot.err{border-color:#d9a3a3}
-.bot h3,.bot h4{margin:.6em 0 .3em;font-size:1.05em;color:var(--navy)}
-.bot ul{margin:.3em 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.bot ul li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;font-size:15px;line-height:1.45}
-.bot ul li:not(:has(.pic)){grid-column:1/-1;border:0;padding:0;background:none}
-@media (max-width:600px){.bot ul{grid-template-columns:1fr 1fr;gap:8px}.bot ul li{font-size:13.5px}}
-.pic{display:block;cursor:zoom-in;border:0;padding:0;background:none;width:100%;text-align:inherit;font:inherit;color:inherit}
-.pic img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:#ddd}
-.pic b{display:block;margin-top:5px;color:var(--navy)}
-.pic .mk{font-size:12px;color:var(--warn)}
-.inl{display:inline-block;width:200px;vertical-align:top;margin:4px}
-.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.step{font-size:13px;color:var(--soft);background:var(--acc2);border-radius:999px;padding:1px 10px}
-.dots::after{content:"…";animation:d 1s steps(3) infinite}
-@keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
-#intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips button{border:1px solid var(--line);background:var(--acc2);border-radius:999px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
-#load{font-size:14px;color:var(--soft);margin-top:8px}
-form#f{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px}
-form#f div{display:flex;gap:8px}
-#q{flex:1;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;min-width:0;background:var(--card);color:var(--ink)}
-button.main{font:inherit;padding:10px 18px;border:0;border-radius:12px;background:var(--gold);color:#1f2a5a;cursor:pointer;font-weight:700}
-button.main:disabled{opacity:.5}
-.copy{font-size:13px;margin-top:6px;background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;cursor:pointer;color:var(--soft)}
-#m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9;align-items:center;justify-content:center;padding:16px}
-#m.on{display:flex}
-#m .in{background:var(--card);border-radius:12px;max-width:1000px;width:100%;max-height:95vh;overflow:auto}
-#m img{width:100%;display:block;max-height:70vh;object-fit:contain;background:#000}
-#m .t{padding:12px 16px;font-size:15px;line-height:1.6}
-#m .t button,#m .t a{font:inherit;font-size:14px;padding:5px 12px;border-radius:20px;border:0;background:var(--gold);color:#1f2a5a;cursor:pointer;margin:6px 0 0 6px;text-decoration:none;display:inline-block;font-weight:700}
-.sig{max-width:980px;margin:10px auto 30px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#1f2a5a,#3b4d9a);color:#fff;text-align:center;line-height:1.8;font-size:15px}
-.sig a{color:var(--gold)}
-</style>
-</head>
-<body>
-<header>
-  <div class="em">🤖🎨</div>
-  <h1>בוט גלריית האיורים התורניים</h1>
-  <p>מכיר את כל 20,922 האיורים של הגלריה – כתבו מה צריך בתמונה, והוא ימצא את המתאימים</p>
-  <a href="./">← לגלריה המלאה</a>
-</header>
-<main>
-  <div id="chat">
-    <div id="intro">
-      <p>תארו במילים חופשיות מה צריך: נושא לשיעור, רעיון לשקופית, דמות מהתנ"ך, חג, או משפט מסיפור. הבוט מחפש בכותרות, בתגיות ובתיאורים המפורטים של כל האיורים, ובוחר את המתאימים.
-      לחיצה על איור מגדילה אותו, ומשם אפשר לפתוח אותו בגודל מלא. כל האיורים בדוקים – בלי נשים, צלבים או מסגדים. למשל:</p>
-      <div class="chips">
-        <button>משה רבנו עם לוחות הברית</button>
-        <button>תמונה לשיעור על כיבוד הורים</button>
-        <button>ילדים מדליקים חנוכייה</button>
-        <button>רבי עקיבא לומד תורה</button>
-        <button>שקיעה מעל ירושלים לשקופית סיום</button>
-      </div>
-      <div id="load">טוען את הגלריה…</div>
-    </div>
-  </div>
-  <form id="f"><div><input id="q" placeholder="איזו תמונה צריך?" autocomplete="off"><button class="main" id="send">שליחה</button></div></form>
-</main>
-<div class="sig">📚 עוד חומרי לימוד – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/search/" target="_blank" rel="noopener">https://www.kol-toda.co.il/search/</a><br>
-המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_blank" rel="noopener">https://www.kol-toda.co.il/</a></div>
-<div id="m"><div class="in"><img id="mi" alt=""><div class="t" id="mt"></div></div></div>
+:root{--bg:#f6f3fb;--card:#fff;--ink:#1f2937;--muted:#6b7280;--acc:#6d28d9}
+@media (prefers-color-scheme:dark){:root{--bg:#15131c;--card:#221f2c;--ink:#ece8f6;--muted:#a49cbb;--acc:#a78bfa}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif}
+form{background:var(--card);padding:30px 26px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12);width:min(360px,92vw);text-align:center}
+h1{margin:0 0 6px;font-size:24px} p{margin:0 0 18px;color:var(--muted);font-size:15px}
+input{width:100%;box-sizing:border-box;padding:12px 14px;font-size:18px;border:2px solid #d8cff0;border-radius:10px;text-align:center;direction:ltr}
+button{margin-top:14px;width:100%;padding:12px;font-size:17px;font-weight:700;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+#e{color:#dc2626;min-height:24px;margin-top:10px;font-size:15px}
+</style></head><body>
+<form id="f" autocomplete="off">
+<h1>🔒 דף מוגן</h1><p>הכניסו את קוד הגישה</p>
+<input id="k" type="password" autofocus aria-label="קוד גישה">
+<button>כניסה</button><div id="e"></div>
+</form>
 <script>
-const API = "https://kol-bot.kol-bot.workers.dev/gamma-pics";
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const ERR = {daily_limit: "הגענו למכסת השאלות היומית. נסו שוב מחר.", busy: "השרת עמוס כרגע. נסו שוב בעוד רגע.",
-             no_key: "הבוט עוד לא מוכן.", bad_request: "השיחה ארוכה מדי – רעננו את הדף ושאלו שוב.", server: "אין חיבור לשרת הבוט."};
-const TOPIC = {parasha: "חומש ופרשה", tanach: "נביאים וכתובים", chazal: "חז\"ל", gedolim: "גדולי ישראל", chagim: "חגים", tefila: "תפילה",
-  halacha: "הלכה", lifecycle: "ברית ובר מצווה", midot: "מידות ואמונה", kabbala: "גאולה ומחשבה", history: "ארץ ישראל והמקדש", parenting: "חינוך", games: "חידונים ומשחקים"};
-let history = [], busy = false, ITEMS = [], BY = {};
-
-// ---- the gallery data: items.json rows [id, title, tags "a|b", topic, thumbs repo, full repo, has text] + data/d/<xx>.json descriptions
-const th = it => "../gamma-pics-t" + it.tr + "/gm" + it.id + ".webp";
-const full = it => "../gamma-pics-f" + (it.fr < 10 ? "0" : "") + it.fr + "/gm" + it.id + ".webp";
-const FIN = {"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"}, P2 = ["וה","וב","ול","ומ","וש","שה","שב","של","מה","כש","לה","בה","וכ"], P1 = "והבלמשכ";
-function norm(s) { s = String(s || "").replace(/[֑-ׇ]/g, "").replace(/[״"׳'־–-]/g, " ").replace(/[ךםןףץ]/g, c => FIN[c]).toLowerCase();
-  return s.replace(/[^\wא-ת\s]/g, " ").replace(/\s+/g, " ").trim(); }
-// a word plus its forms without a prefix letter / plural ending – but the form without a prefix only counts at half weight,
-// so "שופר" ranks שופר first and not סופר/צופר ("ופר")
-function variants(t) { const o = {[t]: 1}; if (!/^[א-ת]+$/.test(t)) return o;
-  const b = [];
-  if (t.length >= 5 && P2.includes(t.slice(0, 2))) b.push(t.slice(2)); if (t.length >= 4 && P1.includes(t[0])) b.push(t.slice(1));
-  b.forEach(x => { if (!o[x]) o[x] = .5; });
-  [t].concat(b).forEach(x => { if (x.length >= 5 && /(ימ|ות)$/.test(x) && !o[x.slice(0, -2)]) o[x.slice(0, -2)] = .8; });
-  return o; }
-function bag(s) { const o = {}; norm(s).split(" ").forEach(t => { if (t.length >= 2) o[t] = 1;
-  if (t.length >= 5 && /(ימ|ות)$/.test(t)) o[t.slice(0, -2)] = 1; if (t.length >= 4 && P1.includes(t[0])) o[t.slice(1)] = 1; }); return o; }
-const W = {t: 3, g: 2.5, d: 1.2, k: 1};
-const STYLE = {paint: "ציור", "3d": "תלת ממד / בובות", photo: "צילום / ריאליסטי", cartoon: "קריקטורה / קומיקס", water: "צבעי מים", chart: "אינפוגרפיקה / מפה"};
-const SHAPE = {land: "לרוחב", port: "לאורך", sq: "ריבוע"};
-function search({query = "", topic = "", style = "", shape = "", no_text = false, n = 16}) {
-  n = Math.max(1, Math.min(24, n | 0 || 16));
-  const words = norm(query).split(" ").filter(w => w.length >= 2).map(variants), qn = norm(query), res = [];
-  if (!words.length) return {found: 0, images: []};
-  for (const it of ITEMS) {
-    if (topic && it.k !== topic) continue; if (no_text && it.x) continue;
-    if (style && it.st !== style) continue; if (shape && it.sh !== shape) continue;
-    let s = 0, hit = 0;
-    for (const v of words) { let best = 0;
-      for (const f in W) { const B = it.b[f]; for (const t in v) if (B[t]) best = Math.max(best, W[f] * v[t]); }
-      if (best) { hit++; s += best; } }
-    if (!hit) continue;
-    s *= hit / words.length;            // pictures that match all the words first
-    if (qn.length >= 3 && norm(it.t).includes(qn)) s += 4;
-    res.push([s, it]);
-  }
-  res.sort((a, b) => b[0] - a[0]);
-  return {found: res.length, images: res.slice(0, n).map(([s, it]) => rec(it))};
+const D = {"s": "FoTbKucL0YQN4oyx0GWbzA==", "i": "ztY5qq/nekNJ9YaX", "c": "DaFiB/HkFVW728BriQiwziX7Sl5HCctXUM3fa+TO9++3MkLXoRcvBaCSBtbWFJv8sdrnqaMBgve68cUBFo0biDC6ZYCDhRzpcVjQCofd+uUjK2Kd6gm6WFqYjYFbHpJIAU6g9ZYlBV4cgRf+nfUbOM7k6Ozh1kGW5Ygl5UYY3ZkcvAojG/p2uhBwE/7yIb7CXT4wRPdFtBhbkV48mCxfg8SRmJy80lE5JcMfKfPkjxpyuJbKjquQJpdp368ZCI1LZQuQgpLCNGvF6uYxnHQlkigEBbsji2INQXBPG3h4YK8Hf5tZtoScONtqVsVXoAvbR7me9yMft6I2BMoTIjUn0DJrZlxkP7lOnL+SqrOGA+PcZ22KCmYjF1CR4SfU7/EzM8qpG0p+Ry26IDJ+p+iFfACrjg6SyC289putWqR64nNttsizRk1r1RpkHQBcIFE032e125MmnFtRoTqoJ1lJTx7uk+4pbQmTquUfENNfYF+G4yYsElUlKTo1X8uI16LehpPCCshp/4tfyT0wFC1rUzIG1iY06tTwh/DiN4x83NzxGEOovf/ed0pN0gl6MF08cF8ebQnEkH7yGWLobLxCAalGXxHcW+cIDtWlaQeMwXxnuMATj20CLHe1Dtlu/ahNOa1CmU83Gh796TD2KACl0RmqgJ+BKH63svM4cOSQ06akz4BOMGP/DknF966Jdc6n0w6p+5W155QnLmO+PYRp+xgrImGa9WLvDSW42mQNlP6kf9xZwsUDFm8ULa9bEDuQiYle1bLbyoDXrGx06pDLUGbbiXwApVqM6PBy54taB5CIQAG50xHzKTJylECoPnPpgj3LQr/gyXrHTFyQX2ozy8jkRnynPrC6xQzcfnMMFGgFU1TwTqN7AtpNrBljinW2crbM0whF+VIieXCYsIwPD3LLXufONRb6/E1jvCDMv7OvNwQlnkGe5lI8oA3EMF0Fe71TM5k2O2Pe1vsgWLkul1qneJSZK2ULlwKjAeowVL8zD2O//c1LgxHmdkXLQwaGfqqoTsNFyO76vXdMprEp9+8LYQKKFd9j9IiF1iYmGQPMu7MpogiH/JKFMzowIY/+tg2F8A3klt4Iz98TBMisV6MStxrvrf0M0cBm/a5u1Ibl3qfCBp8TZNCdZ5pYS2E0jq9JSOd/nwNmnIBeXUfIDNF1ZxXajEvrhvhuXCZ5BtzFyFiIpa+lKh6FSWImC20axK8601g54dZpt0qLtHKgjM+dGmg39n85NJmCsBBw1FEBehhgSUujxQB+DfSSFyncKroEs9igxFrIORqvzFx4/rYSlPCqbSHuS+5QYswtMZ47N4MfIbaWLanVOsF46qeCRLAMoojeOtmX5y8wGzKZGaJwL/RWq4kGDSjbsyxf1dklTGfpikc6+pB0oTlapj0t4XE0BXGm77pYVC3b37WU7zm6TylCJnW0uKmPNlrwE0ZSOshJoPKtcCYJkZu002aqFMUg5K5z+RqowFAQkD98m2fiwxnd9ivcXn1nv8zNYUIYA9Jq6toMMnJN2HCFrppxcd6uBxphpmR35wIurkyfkpUeKYZ/+woWYmxVd5UqN65zE6tR/Fi4nubiqOg2Rqu1t1wL+Wdcn7htwMRuPugP8JvgBQj4i3ccu40JdVXRq9vYDaeYnv7uToSA5fYDEN2QbCM3hQMaqQHjR5HkCO4RHOl3G/gV4d6k78JnLs6HR07cyaex5Qc4uTIEsX+g+U5jbtC3mNGiR5PWlUH8+lukHEJHYSpXl9/a7/UfApL0R3c5eztZiByi9wkdxc2YsLDln0X4ZhkfJ0oJ0/CzudlmQQd4SXr1wQudxiqNJLq+wME4/3fMEZ4tBKCrFHQkdN8y7Lt0xU7FIwmob4+pI0xAaHciHVsTp2K+yh3qtHc4XzapJlmAxaLZjresMgqxPQ1YmKtmDxJI+EibGZOYGEHuivwuANq+TfaLrwPuhWCzk2YMDDIOpvx5YU4ttQ1RVqmVptVkZjkg0QxB+68MS01JQDiD8KxkiJDDRGhDsqszyf0CPqAU1yDW3zz8Uy8bed/uQbJIRR2+Nv//EPh99xj83cnDl/wuuSqKhbMXZalnOH9lR5Gr3WeOioco/6u6SAEJNguSBQNOaZM9BEwAVSKBNZ6yDfqcdujgJuXhcIAq7Rxo7Rkr6XqmAYPESw9DoypyjPcoZ8XKYCh1xgGns1ARKQraevBEFBHkVWkQn1iiLDWvl4qI2jVWgV4PV+Pnl385mTCfY+vI+7WpWCseXOkrF0oy4rMwo/xf052Qo8RPGufOPMw8G+hT1Y5YWBfOOFD85VsqCf3OKJ68LjNG9GULDTO9DS/eYW6dmU7ObHpVITqGeqNYgtn1qV27FPKZxYj19rl2KiPOc+zhLNsBHqAAN5CXVInA3eetyGXAzMiI/ffms3g+9sq73AREGEg2EH+qUlcmlOFdGM2fvEM+opcoDiPwPWGyXZaeLbpr4FpYw+h660R0CXhaedcrV7oaoYnk482fk4xo/o1iW14lfMRBy/f03tEeHb6i/q340QzwOFjU9d/BVWEgmvAuearfTMeO6XakbkHxijnzsTUaRc+9xU+HsLnnGNaWmu7VhousSIKQwXHp9hcXrQ4jl965cDnGhnCPdCMk7MJyiFtHNDiwyaAnA18vxmojIOOF76HA7CQ37HA22Pa7UIPq7hgIIUDADuART21MfY2gMwU6Tst+e7TkIR1gdtyOtz1/LdLEimKABzgFi/RdWHZ7XjaKI2edSO+5/lfxnMQXSbAap59O/aRJPw6EXwNUeijHXunuGZpiGV0n+x2spgEstLqpgfKkrJYtVjbWK2qu/sNdoG/rvwjajfBb0t+Vl3xjogonE8Rf8MeXQXWIIWVclJrphxOaW+YNAQ269BzEthrbFKua88+8Yh0BNlOZkqlgnXKQXZfKXlXwOYnZedVwQ59lvtQEOf4C/gySKJzPjcRNpD4dZyyOh1hQVkMUFyH9QyB1Zsx6xX23mI5VB+ZwOkm7o71vDy4d4V8Gp3dGLg3wiwfp1DFFVyOHUcPtLS+8al/nKZikV4ns9pnLIiqlGOYUgfatDHq/Aqex9EHB6RzUUjn7VjlMqBtKARqcjfm84aQvPm0aZgV96zeaaE8fb35jUfZVvl7fZkHRVCx39/Zmhsakfm++EKpw8njWFlFTcKwkatNn+NGKjOu0PwXLS4krodoOsEiyoWvkv19kK5Gm+Hz2kuBDntbzIaWnj1AIRZ5o3Pv8dl6CnfwwCCnoH9DUbw3PhW3vv/mcd9TnbMn0PZ+VSLInJQ8BMxCUVYzcFrqCSnGDjyDx+FD3b96wsYKeEb+817/S1/IvHrHWublpnsSwXKKMBZvAFbMw+kUEjmJU7VyNayDsV0kJMUB/KiMdSDUTbZIpXYyUsflPX4d+S8T2SamzFTPOwbVdDnTM99pbzrJfg316GXc6Vmlm+rhu70N+kQfFheftv8PIZ3ZwatVgpo7aox3DsOAVkLFJbCfghbkBIn+KbRRaBFgZtc/oesAorQJJcZxEmxDywGI1zyulhyng6P/Hot7/xEwxlWKveXDaNvVHEqEjjtFKM1E1BBZCaKaDDBocgoYWSEon2u+LDZFB7C7FyAV6gOMdKALImrQfxuMYZKGaqTk4fuplkyWSf6E8cCpmpFbre40VYHpvw4UMC4iOxyXKCSo1Hcti6B7GRseLC9JRu/JsBnjxTKgiXjUa2zkZz/9wvXttO9/3sjeafeDjjQ4RVj5kXllI7xd4jisauGzDp9y2EWoOfrO9nq4S2RvwBM1DnkglGy6cqPuHN6gaxBfdILpRGvagYWv9NdvMIwBQNTl4JOcM1vYh088M8Vj4LR4ArlxYRnOxjl9NO4AzO2BKuC1tqsXjplWPUdnXNmalB9i+D/iQXRWWkRPeEWYpknGPi540lbqCED+hOLTARpTt/Y1d54A4lA7stNiUor07+nSrs/5SAs+CcbsKdt6aIPEEQIKSYRcg5gHMei/MmDFkqicrNPoninqgQkKcpy9ipzhW+v5DzaX5OC+FcWnUWq28o5gBhYAb9zpjSEXuHvnx/PrUEKZwa6TYJuOYnjesEOkAW/CyZ/AHuQnszbNkxQnXsCgW/8V8Qcxcfdd9cLzClKI7fqW6cnascbz0jKhiYliQ7AOLDaG5hv0zl74d6zzalZbCkBQfmAYydeQr+sLHfzzxeiaAzHWW6BP+I2fEYNSK1YA6K7aNyusc6+TYXppy3uY/BqNRIqC/RPp1X8fUw/hEi47VBSj69HbXge3xi+IiAIKe2QVwKtCbvlaolEcVEqrwcJgs732YPoHcgeBwAK2oFyjefF5WRJEiD28QnG6pDWGBpkGVSBDED8WzX1uc8O8mp6DfVS0wgb1B8g2wy8KMfZ2I3UmpersyTJTZnTshVhe36zcIXHy0pV9lEHdPRbloLwZ5GdhLfuItU5AOKIro0Vx9WbE0o/dIca+9LYqz+jzfbM/l5wHVsUVvrItQxD/cSPkeCDk2hzWMHO72DXswH9bYwueYIE8gn/xbwlo8jlYu3Wnh59m7bx3YITeNtYtH0CITVkhYCOw2gOdMJZqxrZmI7F9X2BBddcajwe0JanKfkshgsB+VdHb/2Lz0jRTqY3lEgBsOyeuRO/s1IMauR0n1PcshPmH2YNY4B+fRdfGpB2PWQs+TPyet1p0FHFBtcEbBqn0SXZIXM8OSjXzAOzscAtJzEvi4empeC0JjNkd334veqOJUIUmjiSGScOiCGet1hbYuHxZ8yAjalXg7dmJo4GchItZfJyoSn89hDgqVoWZLXWsvgKQi1qaRH+6ax/v/wgpyfU0PGbemivSlX1OZkgjWmBUIwRx85DHX/dekQoYK2oGdVnxZUVuDwdTFR2Z9jmogPHfpu/TJI1y1Q49j3T58dSK5DBMDXy+Yd53AgM/YttBlOe1W4yrRh6K51z9O2RUAwwNq926Ru4kP0C4+Dhs8bRVc+brUbFF5lSoUgWeI+l5akdOWwTS85Y4h6DcABWwZI2jc3g7HIT605kq3vLWxScVrLOmhzXP2j9IyoJZ4ObarwJfV7fMnubs5KLrcAd/7XSbS7FxWjptl4OVXL8p1K/Cv1H1wSWS6frKieZQJ8Y+6y8IeybTfYyHU8FS8wmt4NxvES6J+VTR2T+L6/5DJyubi1or7kptPQ7xMNnrqnjDtLt3UySdaI11wAijrkW3bo6wkmdDa1TWmr3Z43lGbbzWIjM/E+3fW71BNEVPtpXp0FSDer6CFlp5BJkavoYW2hSE2fHOtOl8LqJ9I81uIAm8osLn6pVzvktC/6YXPUVVsKI685dPCeeH+gdIfbq6IvIRJGts/7MOTm/5HL+ui1JXrOk2AMRHTa4BTudTcTL5vgvxZ5UC/nCLc4w8zPXj9BTeL3SD1nT6YrfOwPXkxaa9i4DFxU6kYWAurV7lkjUe8Z8m20MGDw8+12UEjXBwLoWuK7gAujGhrnNlykDpyqwT/3BNPKshL6CXsGcjel9dJOhI95/kAClJKqkWUQVD6lsMi/2PORJDVWKGdPs6+1GnxF/PsHKQmFuVo1epWwxA2UxpJeFjwGE1DVDAjRDOEJbeuhXd1RONRGxPDklyIX66bPxyKuWmq7eNHQVdysmJDxWnE8j91CYy5V5LCbSbMK2UoaoxnU3lbDttGcsD9fiGFHKQ57P8EkH95PcaixIl9EJnxGvY+IxK9741bFQlu7NgPZIFmEDm5B1Q6LQBfoiDsG+q5meDC4v93v+TB8kDMhvVk7qe1+nR/BlC2bE/ZF8ADiNTbstBRHA6Bh5Rajuluaz1f01/QGUxZFrWmclnOdw4GljoWuCdf9HifknZwRAvF8x5+waX9L5mWmOB53lc6nNPzeV9Q3syVHKDSasPGNG3qs1frN7OIds/bPPeV7XzWd30fOkaikbUwOA6Bo1LpY6Dz8Mb9Je4LHznndJfKaGzPLGv8m7HTwYhUKze6MHoXlIMMnKs4W9Y0sWcLlx87Tn4XXFqW/DoocJhixEypaCFrc9SWOD2+v7XqYgkdVJ6WufSPzNwGP0hRub4Gr2Tvi19Z7x62H67Eqr2C96j2gWawLjznHYFv7306AHlcUHBDY93nz0ekOKkHDJHNio8o7aPM3BP60ZxiBCeX2vuV6YWhThpSxJNCeU79W24djELr1sKVSj+MiEriBmmMm/vwxO7NWOmc0VcsXBfz+g4V6nR2ACXIEPa2BIq2V9vKfVYpVR6ZyiL/le4+IK8AjdziD7rv2PJJMxydFaXlOmp8tWll+cRXdZVgakj2wMct43Ha9tsiK64vBApMb+4tpkAt9VPcdWvNDScIPBwwYNkh+fDvxpUBRsgBZ5vhfVTZfhkNx8oG91W9DQ5P7EriEjql3WCPEvX+1tn+P7Vs9QI8P5/SpSZrDuWZ32I/D1oJqAyElz4+8idTKK867jFMkpMVcbjLGOVFAoOdpd8fkqPRcdWxpK24BgwM6M51XZQMBMiMQOiB1UDES/dLF/yoMoSChAdqcWUg2p8MaWdgm8L4Hl9zpXOAlWPGi2Ou2+SCmZLybl/8rCp0zDz3Ek2OtXaQOIjRFh7hQ8kGgnC8nS0nhL6fBBl2KMj4FsXF7tDEaZcd79mQaVWAWHvf9pr52KaCgIuRp7FLxYRwGCsPrl1d92GH0LrV4iEQb4KrmQDkUSGayp4kYjSJqxLdA6fieGnMOPtOvdmayUQw3m3l7R2mpNaWYDsy+C/i5euk3DZ0Q2ksnwJo5jYqyASQfpxHngSouHOtElGVDivP49P9CKe1htx12DKV2fEBmr5yL1KYxvL4f56fAK/2PE/HvdJKruD0P8NoMfinNnWLsctxh0qRbG2jo1g/W/bYkYp+ArXelSKXMjsDUxKmxXt421HmXdA45h/3RVZCYJxkiwPnMKYsZKa7zQSXrJup2Q61TU9l6bkPAWda6e2qZTJnWESfyr/lHf8dRGmbdV/HqqH5NMyHLt6l9oMB1U34A8X95fXFTRtTcb9JdM0ZsKmGq9aXK9n9uDHubeAKE0jD8Xf3snsJLijfzRaKzUugNU6y2KnvLEuO0h0wniAnDaFHKqek2FUYTavlGJT2x5guqkM+P+IJlSHIkt43dVgbgZi8+Mh/1y3m+a7J4XE3BVu2PJExWUKa7X+1rDsRz0BQvad24FQ05t15O1D5t7QtwpSCz6bIABmSYmhuYDw6DhJcOXq2EsHUUCmpUiddmZ1ZMWpXqltZEIum3SynyaiSjqDPcCX2p8Iye3fg4JUQ0vyBefUKSL0vSAB5HEYojiUinRfejtrQX/xudz4D87oST/vLZlOCjThv0Muj7NZ7Zj8/8ZY8Y82DBggBEiO9pZYcaNwZZ5IC0a+UYPnskOOnOsBbZresDd3pSZTVbobcTKdbLmyXzW0CUleKeV5vSgxa6AhazG+vowMmJBzgftHMDt2VQVPYb2386REh5I4SXI9W4Vjb2yLY5TuckN2G4KnHbaVaCwxx0uRRhhwHa2YfahqwYLH/h8GzBVGuE8gI93QzYfCi+nYBKo+oc6ArQsFbrYxAjjJHuL18XUQtF3Y9/JFykLE/XZegiewiCvuxhCIcQHSak0EX0P+gyMtx1Os9+jvC5VDLa/Ya3nrKgP5TJCPwuyC9wYlmfFKkhdt9FeJ96cHuQh8BAK8nb1wKI/M/Jtt0GtPh4o8/Q3d2pvyflqFOAkej2hoGwrrnvBF/t0lWDqw2H+hzC1NJTq7QetkL3OdoH8ynbXILae3NfvGIZ2wuhi9xebBXqoW/A2s/Yo6eyyCW3AHDYeuNL3DPYs98fKn1NJHGnkuKWpo6mwv0a2E3x26NG9ZGxkJwcZlGT0HRviu/5V3rfxynL+/4Aqma/VUJI63/qfQ9fc6gpNKjMiZw2xaNmS/AT/EHCYd6kxK/GF/rZGDhrvbRg8whGzfhwaLhVF31tdn7x6Eos6JgpMBPE0O0kRP/MkzbvWx7L4wyXvNRL8ql0lzQ+DkLpmooxfdUxYfQinx4b0CLVnNSB3fhdERzpApaN9g2jT3KOeUKAbKyRwVPCanM5dtkpAlbQ7JtvjgtWsDegSWJPzgG87c6dkHIyWjkA/J30wJIY0KgAsOPaL+a1mCDdNVU8b0dH56qAnsw9RVpGo99JMsCd4LqiYIOVlFb2ASHAAyRqU10uw8/j5k1K4Ag7cH5iZnl11L/3o667U0uP2cOk1MeEuZkM+WyxmfhAQuoPNGI4yrJXak2kJtF/zktGfRbEj70UdcIT5uC7LQWD+AiYjzw6+UBBLRFbcwjIGnGUbNhky7kAMKhDlqQRkdyjqWHSp3J3C+K6D/Jbh3B0ZdlNhCsdPduOw1tRO2WZdQq0rPME/THVOvUwoGqw2YUYmEiJ47d4ZC2hwEH/Dny3dx5eUS6R07VbCUDSnFK8xgOqZMyL/j2fuy7IPPRV+p9qPsNsRRS3nNpH5OC/PTo8Ls6d/nK2jHT2leqN/FHEHZEqBfuq1JdMBrWEV8G3cDkyYUPdoOEAXjgj+izi1gxbgqyETA3q647s+Ab90VBktwfjiaZ26x+oIEcsrKmHaXkdzzrTadgpqCywF1F0FviGy2ZuUlxAlDZ3cctcj9jmdz9/vDstDfXrThNIe7X7VNJJvcIVbUZCKsgNy6Dn648wZ/qP4s/t772dOUNjNXN3c2/MVP4GHciTshFIF2oqtYrNxNb65qugYqraqbQGGjWhF0ntlnPUzplDwyHKBzh+TprS2MKLVgSvRQ1SZBjefqHkOYXPw70Lreizs+FbafQLBbhimx4hbYOltVjmdTpzJL/pZdj/6yVNA1/AHuE8YmsuNr8wUXFqxg6xukBE3XwEM1STP5qCCNvwMoDpycFp4UEJTQQo9p0xGqt9hToD/8Y+LzrYLARS9P1zY/qtGcFfOA5FYsrHRb+U+PGVdUoafFJuCes8NBdcMobvI0yIKr6hjfLRww9CMzz0jlGLg2krvuPI74k1ZFr4LrHytVtdYXjcNBLhI7BhfB9B9QKoXV6OaEbauJ7iR1TW5+hN2NwKHd2CPGngzgKPTkiuAdbjGZ/2QjwPEP0cvrMCl4vkqRX+0KXjQSLq9BQFXsHw/IzV91vInLnK420G2duZIz5wDVUItSHv+QNRlNaclzpqtf3JmcFu+LCYlLrk9G+ePcmn6ys9OWVsXhfYg+aHoWHuOif+ZOIztu1pkYFaXJ0U1zw120DH+fqfQSzzXUPkXUp2xH451ZAJfVnK0WkZXlKZxukAgHxN0hXeNv5F0VL0+bwIfIUkenPPc77wQpxLqJZt0DPJVkaKy7vq0U2UCQeUuWZJCDm6kr62Dk7vbsTH4nloJ2TJpv2RmWQaqkEzQ6KM34WZIDjUX6bTWnKxJ040ekdV0OWhkL7eW9knZPMFDhsK7pNCctJ444fbYU8lPqEqilKTf6x8XYEFXqxHgQXv032o69c4bd+4nHnEzo5vLeIelOUjetiPnMIKwjxnn7JIkF2J5ZlXcHmRDajozFiGqh9iZQXTV6Iao1/VjmQWcoy/L+Iz7lrXb3jFc2fxwxBgmUaVEZdAteDa+Un5S0NNCJqlaxvRSntusC2Jp5FnYRhKP1P9TXn7c1wc6T2zQChQVzaKkaJqFI+8pGuwJM8EqmkSs4dbs8cv2S5cazU5ginB2HNEeeXkw1u817QH075PxlM+mIJR6I8y9C0fqytP9eNYF2rC+ESTgBtSDNaKhRctwR2f4bCcNEK1kf4xXw4tjnlJVr0NjHJWh0q8hQC+UA8a/KiQEyztKfFm+/rMCC7P9pE6oukQVN4Dqb+HZJVvh7JmzXn1VrNUhksIVlkC6m5uy04bJlU78B58dUmVCtNRO5mRvdMy1YuZy+wO0zJnHeBRqR1qHNT8DXzqt/NqlLA0bfwuVCFGn/P0oHZi4oYuEKFnoPZlJNwLy2TIOxX7z+BlEivohmEfuZfqUjiNq8OAxirmIfcV1CryREBlm51QUVMQ5OiMYugxV5G6MRLj+oWmHmpg2kyBI1NtgpsFRcplN5bVgU+tL6rnTVfZANzflSl7+w2jn2InkHRGfl1ll9kcRXkrLyAMiZ4ocWPteeg8KHmgGaAaWPH8sgJ0EwrNrzTDSkMI0CXH6v1/xA1xb76mW1kKTnw/RKwGCrD+lJhS5nGDVu4Jnwes52D4ndk7KO/o0JyY1CROKsBf4kM9gZGjZMTMh8poT1o0+vKkAntetjDyu+ejWofX/LXqh5KQJsM+O08w2MWZDGVKBtSqbxgpe1nBf7l+DLbmAc9M47KPRxy/JbR5/eyciIcARXL9SzC/au2pa7tpvNxJCgXlCjb1TtsyHRJgGWwgmeKL/l4IFHuLAA160ebxcsZiU0UKN1IhD+RRsNudJde8WKyd00OQ9H0PC0pctvxgmS0jPJi/lVIk/plKHRwpkNoZSBqdIQe0igOvMwdsaEVFm4Yum2AfBIxqE0aDLO2AEGXrrDlhJun1HEhgR8iUaGKjvznNp+OqeSLAjU598twvNCL2XBJx8UzYGmJbMj3O8mHCkQl/Zp55jtuvawV1904JSgue/XbSJSpirJ/MT1yqck7USZ1Z77eNOm/R+e7AebGAvVVLbnK5q3Ce8hQKblIDTpe0xd8XmsURDp6RHQykDL+MZWY5vYAs8U8o6tk0lSa5rtYeSfY7RnXlOulCwS9GWkHbWj1B9CW9TNcSdVyLdjb5pORodKCFHP9/qn9BZCce6JwCd3bJ1nqwpn66HGIQxI2/sGuiwWBV7TPqdFqOHI=", "r": 600000, "z": 1};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function open_(code) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(D.s), iterations: D.r, hash: "SHA-256"},
+                                             base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(D.i)}, key, b64(D.c));
+  if (D.z) return await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  return new TextDecoder().decode(pt);
 }
-const rec = it => ({id: it.id, title: it.t, tags: it.g, desc: it.d || undefined, topic: TOPIC[it.k] || it.k, style: STYLE[it.st] || undefined, shape: SHAPE[it.sh] || undefined, has_text: it.x ? true : undefined});
-const TOOLS = {search_images: i => search(i || {}), image_info: i => BY[(i || {}).id] ? rec(BY[i.id]) : {error: "אין איור כזה"}};
-const READY = fetch("data/items.json").then(r => r.json()).then(rows => {
-  ITEMS = rows.map(r => ({id: r[0], t: r[1], g: r[2] ? r[2].split("|") : [], k: r[3], tr: r[4], fr: r[5], x: r[6], st: r[7] || "", sh: r[8] || ""}));
-  ITEMS.forEach(it => { BY[it.id] = it; it.b = {t: bag(it.t), g: bag(it.g.join(" ")), d: {}, k: bag(TOPIC[it.k] || "")}; });
-  const shards = [...new Set(ITEMS.map(it => it.id.slice(0, 2)))];
-  return Promise.all(shards.map(s => fetch("data/d/" + s + ".json").then(r => r.ok ? r.json() : {}).catch(() => ({}))));
-}).then(sh => { for (const d of sh) for (const id in d) { const it = BY[id]; if (it) { it.d = d[id]; it.b.d = bag(d[id]); } }
-  $("load").textContent = ITEMS.length.toLocaleString("he") + " איורים נטענו ✓"; });
-
-// ---- answers: a little markdown; [title](img:id) becomes a picture card
-function pic(id, title, inline) {
-  const it = BY[id]; if (!it) return esc(title);
-  return `<button type="button" class="pic${inline ? " inl" : ""}" data-id="${esc(id)}"><img loading="lazy" src="${esc(th(it))}" alt=""><b>${title}</b>${it.x ? '<span class="mk">יש בו כתב</span>' : ""}</button>`;
-}
-function md(t) {
-  const lines = esc(t).split("\n"); let out = "", list = false;
-  for (const l of lines) {
-    const li = /^\s*(?:[-*•]|\d+\.)\s+(.*)/.exec(l);
-    let body = li ? li[1] : l;
-    body = body.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(img:([^)\s]+)\)/g, (_, a, id) => pic(id, a, !li))
-      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    const h = /^#{1,4}\s+(.*)/.exec(l);
-    if (li) { if (!list) { out += "<ul>"; list = true; } out += `<li>${body}</li>`; continue; }
-    if (list) { out += "</ul>"; list = false; }
-    out += h ? `<h4>${h[1]}</h4>` : l.trim() ? `<p>${body}</p>` : "";
-  }
-  return out + (list ? "</ul>" : "");
-}
-document.addEventListener("click", e => {
-  const b = e.target.closest(".pic"); if (!b) return;
-  const it = BY[b.dataset.id]; if (!it) return;
-  $("mi").src = th(it); const im = new Image(); im.onload = () => { $("mi").src = im.src; }; im.src = full(it);
-  $("m").classList.add("on");
-  const url = new URL(full(it), location.href).href;
-  $("mt").innerHTML = `<div style="font-size:18px;font-weight:700">${esc(it.t)}</div>` + (it.d ? `<p>${esc(it.d)}</p>` : "") +
-    `<div>${it.g.map(esc).join(" · ")}</div>` + (it.x ? `<div style="color:var(--warn)">יש בו כתב</div>` : "") +
-    `<a href="${esc(url)}" target="_blank" rel="noopener">⬇ פתיחה בגודל מלא</a><button data-c="${esc(url)}">🔗 העתקת קישור לתמונה</button>` +
-    `<a href="./#${esc(it.id)}" target="_blank" rel="noopener">בגלריה ↗</a>`;
-});
-$("m").addEventListener("click", e => {
-  const c = e.target.closest("button[data-c]");
-  if (c) { navigator.clipboard.writeText(c.dataset.c); c.textContent = "✓ הועתק"; return; }
-  if (e.target === $("m") || e.target === $("mi")) $("m").classList.remove("on");
-});
-addEventListener("keydown", e => { if (e.key === "Escape") $("m").classList.remove("on"); });
-
-function add(cls, html) { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; $("chat").appendChild(d); d.scrollIntoView({block: "end", behavior: "smooth"}); return d; }
-function trimmed() { const s = history.map((m, i) => m.role === "user" && typeof m.content === "string" ? i : -1).filter(i => i >= 0); return s.length > 3 ? history.slice(s[s.length - 3]) : history; }
-async function callServer(onText) {
-  let r;
-  try { r = await fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({messages: trimmed()})}); }
-  catch (e) { return {error: "server"}; }
-  if (!r.ok || !(r.headers.get("Content-Type") || "").includes("event-stream")) { let e = {}; try { e = await r.json(); } catch (_) {} return {error: e.error || "server"}; }
-  const blocks = [], json = {}; let stop = null, buf = "";
-  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
-  for (;;) {
-    const {value, done} = await reader.read(); if (done) break;
-    buf += value; let cut;
-    while ((cut = buf.indexOf("\n\n")) >= 0) {
-      const line = buf.slice(0, cut); buf = buf.slice(cut + 2);
-      if (!line.startsWith("data: ")) continue;
-      const ev = JSON.parse(line.slice(6));
-      if (ev.type === "kt_error") return {error: ev.error};
-      if (ev.type === "content_block_start") { blocks[ev.index] = structuredClone(ev.content_block); if (blocks[ev.index].type === "tool_use") json[ev.index] = ""; }
-      else if (ev.type === "content_block_delta") {
-        const b = blocks[ev.index], d = ev.delta;
-        if (d.type === "text_delta") { b.text += d.text; onText(blocks.filter(x => x && x.type === "text").map(x => x.text).join("\n")); }
-        else if (d.type === "input_json_delta") json[ev.index] += d.partial_json;
-        else if (d.type === "thinking_delta") b.thinking += d.thinking;
-        else if (d.type === "signature_delta") b.signature = d.signature;
-      } else if (ev.type === "content_block_stop" && ev.index in json) {
-        try { const v = JSON.parse(json[ev.index] || "{}"); blocks[ev.index].input = v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (_) { blocks[ev.index].input = {}; }
-      } else if (ev.type === "message_delta") stop = ev.delta.stop_reason;
-    }
-  }
-  return {content: blocks.filter(Boolean), stop_reason: stop};
-}
-const STEP = {search_images: i => "🔎 " + [i.query, i.topic && TOPIC[i.topic], i.style && STYLE[i.style], i.shape && SHAPE[i.shape], i.no_text && "בלי כתב"].filter(Boolean).join(" · "),
-              image_info: i => "🖼️ פרטי איור"};
-async function ask(text) {
-  if (busy || !text.trim()) return;
-  busy = true; $("send").disabled = true;
-  try { await READY; } catch (e) { add("bot err", "הגלריה לא נטענה – רעננו את הדף."); busy = false; $("send").disabled = false; return; }
-  $("intro")?.remove();
-  add("me", esc(text)); history.push({role: "user", content: text});
-  const box = add("bot", `<div class="steps"><span class="step dots">חושב</span></div>`);
-  const steps = [];
-  const stepsHtml = wait => `<div class="steps">${steps.map(s => `<span class="step">${s}</span>`).join("")}${wait ? `<span class="step dots">${wait}</span>` : ""}</div>`;
+async function go(code, quiet) {
+  const e = document.getElementById("e");
+  if (!quiet) e.textContent = "פותח…";
   try {
-    let done = false;
-    for (let round = 0; round < 10 && !done; round++) {
-      const r = await callServer(t => { box.innerHTML = stepsHtml("") + md(t); });
-      if (r.error) throw new Error(r.error);
-      if (r.stop_reason === "max_tokens") r.content = r.content.filter(b => b.type !== "tool_use");
-      history.push({role: "assistant", content: r.content});
-      const uses = r.content.filter(b => b.type === "tool_use");
-      if (r.stop_reason !== "tool_use" || !uses.length) {
-        const t = r.content.filter(b => b.type === "text").map(b => b.text).join("\n").trim();
-        box.innerHTML = stepsHtml("") + md(t || "לא התקבלה תשובה. נסו לנסח אחרת.");
-        done = true; break;
-      }
-      const results = uses.map(u => {
-        const i = u.input || {};
-        if (!TOOLS[u.name]) return {type: "tool_result", tool_use_id: u.id, is_error: true, content: "unknown tool"};
-        steps.push(esc(STEP[u.name](i)));
-        return {type: "tool_result", tool_use_id: u.id, content: JSON.stringify(TOOLS[u.name](i))};
-      });
-      box.innerHTML = stepsHtml("בוחר איורים");
-      history.push({role: "user", content: results});
-    }
-    if (!done) box.innerHTML = stepsHtml("") + md("לא הצלחתי להגיע לתשובה. נסו לנסח את הבקשה אחרת.");
-  } catch (e) {
-    box.classList.add("err"); box.innerHTML = esc(ERR[e.message] || "משהו השתבש. נסו שוב בעוד רגע.");
-    const last = history.map(m => m.role === "user" && typeof m.content === "string").lastIndexOf(true); history = history.slice(0, last);
+    const page = await open_(code);
+    try { sessionStorage.setItem("kz", code); } catch (_) {}
+    document.open(); document.write(page); document.close();
+  } catch (_) {
+    try { sessionStorage.removeItem("kz"); } catch (_) {}
+    if (!quiet) e.textContent = "קוד שגוי";
   }
-  busy = false; $("send").disabled = false; $("q").focus();
 }
-const P = new URLSearchParams(location.search);
-if (P.get("q")) ask(P.get("q"));
-$("f").onsubmit = e => { e.preventDefault(); const t = $("q").value; $("q").value = ""; ask(t); };
-document.querySelectorAll(".chips button").forEach(b => b.onclick = () => ask(b.textContent));
+if (!window.crypto || !crypto.subtle) document.getElementById("e").textContent = "הדפדפן לא תומך בפתיחת הדף";
+document.getElementById("f").addEventListener("submit", ev => { ev.preventDefault(); go(document.getElementById("k").value.trim()); });
+let saved = null; try { saved = sessionStorage.getItem("kz"); } catch (_) {}
+if (saved) go(saved, true);
 </script>
-</body>
-</html>
+</body></html>
